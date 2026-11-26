@@ -27,7 +27,7 @@ log = logging.getLogger(__name__)
 MIRROR = "https://raw.githubusercontent.com/defcom17/NSL_KDD/master/"
 FILES: dict[str, str] = {
     "KDDTrain+.txt": "1b86d2f957b33082081bba410fe129b475efebcc13c9014c3f447c8271aadf95",
-    "KDDTest+.txt": "15fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84",
+    "KDDTest+.txt": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84",
     "KDDTrain+_20Percent.txt": "7ea86479faab5ca2190b7f18b4982fb058ce5bf2b46e0e1017d0d9ef90f9c16e",
 }
 

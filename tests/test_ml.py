@@ -95,3 +95,9 @@ def test_download_verifies_existing_files(tmp_path: Path) -> None:
     (tmp_path / "KDDTest+.txt").write_text("tampered")
     with pytest.raises(ValueError, match="checksum mismatch"):
         nslkdd.download(tmp_path, files=("KDDTest+.txt",))
+
+
+def test_pinned_checksums_are_valid_sha256_hex() -> None:
+    for name, digest in nslkdd.FILES.items():
+        assert len(digest) == 64, name
+        int(digest, 16)
