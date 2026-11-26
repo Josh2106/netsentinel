@@ -1,0 +1,744 @@
+[
+  {
+    "feature_set": "flow",
+    "n_features": 27,
+    "test_rows": 22544,
+    "test_attack_fraction": 0.5692423704755145,
+    "classifier": {
+      "roc_auc": 0.9587241705293903,
+      "pr_auc": 0.9614024836719199,
+      "operating_point": "max_f1",
+      "thresholds": {
+        "default": {
+          "threshold": 0.5,
+          "precision": 0.9687884000983042,
+          "recall": 0.6143536195745344,
+          "f1": 0.7518954747031615,
+          "accuracy": 0.7692068843151171,
+          "fpr": 0.026155905673977964,
+          "confusion": {
+            "tn": 9457,
+            "fp": 254,
+            "fn": 4949,
+            "tp": 7884
+          }
+        },
+        "max_f1": {
+          "threshold": 0.42000000000000004,
+          "precision": 0.9702504020215943,
+          "recall": 0.6582248889581548,
+          "f1": 0.7843446770973583,
+          "accuracy": 0.793958481192335,
+          "fpr": 0.026670785706930284,
+          "confusion": {
+            "tn": 9452,
+            "fp": 259,
+            "fn": 4386,
+            "tp": 8447
+          }
+        },
+        "fpr_1pct": {
+          "threshold": 0.07999999999999996,
+          "precision": 0.9200263830488911,
+          "recall": 0.8695550533780099,
+          "f1": 0.8940790000801218,
+          "accuracy": 0.8827182398864443,
+          "fpr": 0.0998867263927505,
+          "confusion": {
+            "tn": 8741,
+            "fp": 970,
+            "fn": 1674,
+            "tp": 11159
+          }
+        }
+      },
+      "per_class": {
+        "normal": {
+          "precision": 0.6426775399252463,
+          "recall": 0.973844094326022,
+          "f1-score": 0.7743388192909195,
+          "support": 9711.0
+        },
+        "dos": {
+          "precision": 0.9614153327716933,
+          "recall": 0.7650844730490748,
+          "f1-score": 0.8520869110729485,
+          "support": 7458.0
+        },
+        "probe": {
+          "precision": 0.861881785283474,
+          "recall": 0.5902519619991738,
+          "f1-score": 0.7006619269428782,
+          "support": 2421.0
+        },
+        "r2l": {
+          "precision": 0.9868421052631579,
+          "recall": 0.07793557325943887,
+          "f1-score": 0.14446227929373998,
+          "support": 2887.0
+        },
+        "u2r": {
+          "precision": 0.5,
+          "recall": 0.05970149253731343,
+          "f1-score": 0.10666666666666667,
+          "support": 67.0
+        }
+      },
+      "macro_f1": 0.5156433206534305,
+      "confusion_labels": [
+        "normal",
+        "dos",
+        "probe",
+        "r2l",
+        "u2r"
+      ],
+      "confusion": [
+        [
+          9457,
+          66,
+          185,
+          1,
+          2
+        ],
+        [
+          1711,
+          5706,
+          41,
+          0,
+          0
+        ],
+        [
+          829,
+          163,
+          1429,
+          0,
+          0
+        ],
+        [
+          2657,
+          0,
+          3,
+          225,
+          2
+        ],
+        [
+          61,
+          0,
+          0,
+          2,
+          4
+        ]
+      ],
+      "detection_known_attacks": 0.7838819773202687,
+      "detection_novel_attacks": 0.35386666666666666,
+      "novel_attack_rows": 3750,
+      "per_attack": {
+        "apache2": {
+          "n": 737,
+          "detection_rate": 0.7042062415196744,
+          "seen_in_train": false
+        },
+        "back": {
+          "n": 359,
+          "detection_rate": 0.9944289693593314,
+          "seen_in_train": true
+        },
+        "buffer_overflow": {
+          "n": 20,
+          "detection_rate": 0.1,
+          "seen_in_train": true
+        },
+        "ftp_write": {
+          "n": 3,
+          "detection_rate": 0.0,
+          "seen_in_train": true
+        },
+        "guess_passwd": {
+          "n": 1231,
+          "detection_rate": 0.0,
+          "seen_in_train": true
+        },
+        "httptunnel": {
+          "n": 133,
+          "detection_rate": 0.06015037593984962,
+          "seen_in_train": false
+        },
+        "imap": {
+          "n": 1,
+          "detection_rate": 0.0,
+          "seen_in_train": true
+        },
+        "ipsweep": {
+          "n": 141,
+          "detection_rate": 1.0,
+          "seen_in_train": true
+        },
+        "land": {
+          "n": 7,
+          "detection_rate": 0.8571428571428571,
+          "seen_in_train": true
+        },
+        "loadmodule": {
+          "n": 2,
+          "detection_rate": 0.0,
+          "seen_in_train": true
+        },
+        "mailbomb": {
+          "n": 293,
+          "detection_rate": 0.0,
+          "seen_in_train": false
+        },
+        "mscan": {
+          "n": 996,
+          "detection_rate": 0.4718875502008032,
+          "seen_in_train": false
+        },
+        "multihop": {
+          "n": 18,
+          "detection_rate": 0.16666666666666666,
+          "seen_in_train": true
+        },
+        "named": {
+          "n": 17,
+          "detection_rate": 0.11764705882352941,
+          "seen_in_train": false
+        },
+        "neptune": {
+          "n": 4657,
+          "detection_rate": 0.9995705389735882,
+          "seen_in_train": true
+        },
+        "nmap": {
+          "n": 73,
+          "detection_rate": 1.0,
+          "seen_in_train": true
+        },
+        "perl": {
+          "n": 2,
+          "detection_rate": 0.0,
+          "seen_in_train": true
+        },
+        "phf": {
+          "n": 2,
+          "detection_rate": 0.0,
+          "seen_in_train": true
+        },
+        "pod": {
+          "n": 41,
+          "detection_rate": 0.9512195121951219,
+          "seen_in_train": true
+        },
+        "portsweep": {
+          "n": 157,
+          "detection_rate": 1.0,
+          "seen_in_train": true
+        },
+        "processtable": {
+          "n": 685,
+          "detection_rate": 0.0072992700729927005,
+          "seen_in_train": false
+        },
+        "ps": {
+          "n": 15,
+          "detection_rate": 0.13333333333333333,
+          "seen_in_train": false
+        },
+        "rootkit": {
+          "n": 13,
+          "detection_rate": 0.07692307692307693,
+          "seen_in_train": true
+        },
+        "saint": {
+          "n": 319,
+          "detection_rate": 0.987460815047022,
+          "seen_in_train": false
+        },
+        "satan": {
+          "n": 735,
+          "detection_rate": 1.0,
+          "seen_in_train": true
+        },
+        "sendmail": {
+          "n": 14,
+          "detection_rate": 0.0,
+          "seen_in_train": false
+        },
+        "smurf": {
+          "n": 665,
+          "detection_rate": 1.0,
+          "seen_in_train": true
+        },
+        "snmpgetattack": {
+          "n": 178,
+          "detection_rate": 0.0,
+          "seen_in_train": false
+        },
+        "snmpguess": {
+          "n": 331,
+          "detection_rate": 0.0,
+          "seen_in_train": false
+        },
+        "sqlattack": {
+          "n": 2,
+          "detection_rate": 0.0,
+          "seen_in_train": false
+        },
+        "teardrop": {
+          "n": 12,
+          "detection_rate": 1.0,
+          "seen_in_train": true
+        },
+        "udpstorm": {
+          "n": 2,
+          "detection_rate": 1.0,
+          "seen_in_train": false
+        },
+        "warezmaster": {
+          "n": 944,
+          "detection_rate": 0.2902542372881356,
+          "seen_in_train": true
+        },
+        "worm": {
+          "n": 2,
+          "detection_rate": 0.0,
+          "seen_in_train": false
+        },
+        "xlock": {
+          "n": 9,
+          "detection_rate": 0.0,
+          "seen_in_train": false
+        },
+        "xsnoop": {
+          "n": 4,
+          "detection_rate": 0.25,
+          "seen_in_train": false
+        },
+        "xterm": {
+          "n": 13,
+          "detection_rate": 0.23076923076923078,
+          "seen_in_train": false
+        }
+      }
+    },
+    "iforest": {
+      "roc_auc": 0.9407095440847844,
+      "pr_auc": 0.9541228121206705,
+      "thresholds": {
+        "max_f1": {
+          "threshold": 0.5,
+          "precision": 0.9732710056334651,
+          "recall": 0.6327437076287695,
+          "f1": 0.7669059312429165,
+          "accuracy": 0.7810503903477644,
+          "fpr": 0.022963649469673567,
+          "confusion": {
+            "tn": 9488,
+            "fp": 223,
+            "fn": 4713,
+            "tp": 8120
+          }
+        },
+        "fpr_1pct": {
+          "threshold": 0.5772051740946057,
+          "precision": 0.983554376657825,
+          "recall": 0.577885139873763,
+          "f1": 0.7280223825651597,
+          "accuracy": 0.7542139815471965,
+          "fpr": 0.012769024817217589,
+          "confusion": {
+            "tn": 9587,
+            "fp": 124,
+            "fn": 5417,
+            "tp": 7416
+          }
+        }
+      }
+    },
+    "train_meta": {
+      "train_rows": 100778,
+      "val_rows": 25195,
+      "n_estimators": 200,
+      "seed": 42,
+      "sklearn_version": "1.9.1",
+      "category_order": [
+        "normal",
+        "dos",
+        "probe",
+        "r2l",
+        "u2r"
+      ]
+    },
+    "model_path": "models\\nsl_flow.joblib"
+  },
+  {
+    "feature_set": "full",
+    "n_features": 41,
+    "test_rows": 22544,
+    "test_attack_fraction": 0.5692423704755145,
+    "classifier": {
+      "roc_auc": 0.9601504800990502,
+      "pr_auc": 0.9622702309730305,
+      "operating_point": "max_f1",
+      "thresholds": {
+        "default": {
+          "threshold": 0.5,
+          "precision": 0.9670215528434173,
+          "recall": 0.5803787111353542,
+          "f1": 0.7253956659362065,
+          "accuracy": 0.7498669268985095,
+          "fpr": 0.026155905673977964,
+          "confusion": {
+            "tn": 9457,
+            "fp": 254,
+            "fn": 5385,
+            "tp": 7448
+          }
+        },
+        "max_f1": {
+          "threshold": 0.4206211812947329,
+          "precision": 0.968854415274463,
+          "recall": 0.6326657835268449,
+          "f1": 0.7654740017913544,
+          "accuracy": 0.779320440028389,
+          "fpr": 0.026876737720111215,
+          "confusion": {
+            "tn": 9450,
+            "fp": 261,
+            "fn": 4714,
+            "tp": 8119
+          }
+        },
+        "fpr_1pct": {
+          "threshold": 0.07499999999999996,
+          "precision": 0.9218712514994002,
+          "recall": 0.8983090469882334,
+          "f1": 0.9099376430657511,
+          "accuracy": 0.8987757274662882,
+          "fpr": 0.10060755843888373,
+          "confusion": {
+            "tn": 8734,
+            "fp": 977,
+            "fn": 1305,
+            "tp": 11528
+          }
+        }
+      },
+      "per_class": {
+        "normal": {
+          "precision": 0.6335632491796692,
+          "recall": 0.9742559983523839,
+          "f1-score": 0.7678136666125629,
+          "support": 9711.0
+        },
+        "dos": {
+          "precision": 0.9612403100775194,
+          "recall": 0.7648163046393135,
+          "f1-score": 0.8518518518518519,
+          "support": 7458.0
+        },
+        "probe": {
+          "precision": 0.8605769230769231,
+          "recall": 0.5914911193721603,
+          "f1-score": 0.7011015911872706,
+          "support": 2421.0
+        },
+        "r2l": {
+          "precision": 0.6666666666666666,
+          "recall": 0.0020782819535850364,
+          "f1-score": 0.004143646408839779,
+          "support": 2887.0
+        },
+        "u2r": {
+          "precision": 0.5,
+          "recall": 0.029850746268656716,
+          "f1-score": 0.056338028169014086,
+          "support": 67.0
+        }
+      },
+      "macro_f1": 0.47624975684590787,
+      "confusion_labels": [
+        "normal",
+        "dos",
+        "probe",
+        "r2l",
+        "u2r"
+      ],
+      "confusion": [
+        [
+          9461,
+          67,
+          182,
+          0,
+          1
+        ],
+        [
+          1708,
+          5704,
+          46,
+          0,
+          0
+        ],
+        [
+          826,
+          163,
+          1432,
+          0,
+          0
+        ],
+        [
+          2876,
+          0,
+          4,
+          6,
+          1
+        ],
+        [
+          62,
+          0,
+          0,
+          3,
+          2
+        ]
+      ],
+      "detection_known_attacks": 0.7580094682373665,
+      "detection_novel_attacks": 0.3290666666666667,
+      "novel_attack_rows": 3750,
+      "per_attack": {
+        "apache2": {
+          "n": 737,
+          "detection_rate": 0.6865671641791045,
+          "seen_in_train": false
+        },
+        "back": {
+          "n": 359,
+          "detection_rate": 1.0,
+          "seen_in_train": true
+        },
+        "buffer_overflow": {
+          "n": 20,
+          "detection_rate": 0.2,
+          "seen_in_train": true
+        },
+        "ftp_write": {
+          "n": 3,
+          "detection_rate": 0.3333333333333333,
+          "seen_in_train": true
+        },
+        "guess_passwd": {
+          "n": 1231,
+          "detection_rate": 0.0,
+          "seen_in_train": true
+        },
+        "httptunnel": {
+          "n": 133,
+          "detection_rate": 0.10526315789473684,
+          "seen_in_train": false
+        },
+        "imap": {
+          "n": 1,
+          "detection_rate": 0.0,
+          "seen_in_train": true
+        },
+        "ipsweep": {
+          "n": 141,
+          "detection_rate": 1.0,
+          "seen_in_train": true
+        },
+        "land": {
+          "n": 7,
+          "detection_rate": 0.8571428571428571,
+          "seen_in_train": true
+        },
+        "loadmodule": {
+          "n": 2,
+          "detection_rate": 0.0,
+          "seen_in_train": true
+        },
+        "mailbomb": {
+          "n": 293,
+          "detection_rate": 0.0,
+          "seen_in_train": false
+        },
+        "mscan": {
+          "n": 996,
+          "detection_rate": 0.38353413654618473,
+          "seen_in_train": false
+        },
+        "multihop": {
+          "n": 18,
+          "detection_rate": 0.1111111111111111,
+          "seen_in_train": true
+        },
+        "named": {
+          "n": 17,
+          "detection_rate": 0.11764705882352941,
+          "seen_in_train": false
+        },
+        "neptune": {
+          "n": 4657,
+          "detection_rate": 0.9995705389735882,
+          "seen_in_train": true
+        },
+        "nmap": {
+          "n": 73,
+          "detection_rate": 1.0,
+          "seen_in_train": true
+        },
+        "perl": {
+          "n": 2,
+          "detection_rate": 0.5,
+          "seen_in_train": true
+        },
+        "phf": {
+          "n": 2,
+          "detection_rate": 0.5,
+          "seen_in_train": true
+        },
+        "pod": {
+          "n": 41,
+          "detection_rate": 0.9512195121951219,
+          "seen_in_train": true
+        },
+        "portsweep": {
+          "n": 157,
+          "detection_rate": 1.0,
+          "seen_in_train": true
+        },
+        "processtable": {
+          "n": 685,
+          "detection_rate": 0.008759124087591242,
+          "seen_in_train": false
+        },
+        "ps": {
+          "n": 15,
+          "detection_rate": 0.13333333333333333,
+          "seen_in_train": false
+        },
+        "rootkit": {
+          "n": 13,
+          "detection_rate": 0.0,
+          "seen_in_train": true
+        },
+        "saint": {
+          "n": 319,
+          "detection_rate": 0.987460815047022,
+          "seen_in_train": false
+        },
+        "satan": {
+          "n": 735,
+          "detection_rate": 1.0,
+          "seen_in_train": true
+        },
+        "sendmail": {
+          "n": 14,
+          "detection_rate": 0.0,
+          "seen_in_train": false
+        },
+        "smurf": {
+          "n": 665,
+          "detection_rate": 1.0,
+          "seen_in_train": true
+        },
+        "snmpgetattack": {
+          "n": 178,
+          "detection_rate": 0.0,
+          "seen_in_train": false
+        },
+        "snmpguess": {
+          "n": 331,
+          "detection_rate": 0.0,
+          "seen_in_train": false
+        },
+        "sqlattack": {
+          "n": 2,
+          "detection_rate": 0.0,
+          "seen_in_train": false
+        },
+        "teardrop": {
+          "n": 12,
+          "detection_rate": 1.0,
+          "seen_in_train": true
+        },
+        "udpstorm": {
+          "n": 2,
+          "detection_rate": 1.0,
+          "seen_in_train": false
+        },
+        "warezmaster": {
+          "n": 944,
+          "detection_rate": 0.036016949152542374,
+          "seen_in_train": true
+        },
+        "worm": {
+          "n": 2,
+          "detection_rate": 0.0,
+          "seen_in_train": false
+        },
+        "xlock": {
+          "n": 9,
+          "detection_rate": 0.0,
+          "seen_in_train": false
+        },
+        "xsnoop": {
+          "n": 4,
+          "detection_rate": 0.25,
+          "seen_in_train": false
+        },
+        "xterm": {
+          "n": 13,
+          "detection_rate": 0.3076923076923077,
+          "seen_in_train": false
+        }
+      }
+    },
+    "iforest": {
+      "roc_auc": 0.9509490487189172,
+      "pr_auc": 0.9607655792648293,
+      "thresholds": {
+        "max_f1": {
+          "threshold": 0.5,
+          "precision": 0.9705758722152165,
+          "recall": 0.719707005376763,
+          "f1": 0.8265246767193163,
+          "accuracy": 0.8280251951738822,
+          "fpr": 0.028833281845330037,
+          "confusion": {
+            "tn": 9431,
+            "fp": 280,
+            "fn": 3597,
+            "tp": 9236
+          }
+        },
+        "fpr_1pct": {
+          "threshold": 0.6183621884708413,
+          "precision": 0.9838315217391305,
+          "recall": 0.564248422036936,
+          "f1": 0.717179220521963,
+          "accuracy": 0.7466731724627396,
+          "fpr": 0.012254144784265265,
+          "confusion": {
+            "tn": 9592,
+            "fp": 119,
+            "fn": 5592,
+            "tp": 7241
+          }
+        }
+      }
+    },
+    "train_meta": {
+      "train_rows": 100778,
+      "val_rows": 25195,
+      "n_estimators": 200,
+      "seed": 42,
+      "sklearn_version": "1.9.1",
+      "category_order": [
+        "normal",
+        "dos",
+        "probe",
+        "r2l",
+        "u2r"
+      ]
+    },
+    "model_path": "models\\nsl_full.joblib"
+  }
+]
