@@ -1,0 +1,7 @@
+# netsentinel - web application attack patterns (request side)
+
+alert tcp any any -> $HOME_NET $HTTP_PORTS (msg:"WEB directory traversal sequence in request"; content:".."; pcre:"/(\.\.(\/|%2f|\\))|(%2e%2e(\/|%2f))/i"; classtype:web-application-attack; sid:1000401; rev:1;)
+alert tcp any any -> $HOME_NET $HTTP_PORTS (msg:"WEB SQL injection UNION SELECT pattern"; content:"union"; nocase; pcre:"/union(\s|%20|\+|\/\*.*?\*\/)+(all(\s|%20|\+)+)?select/i"; classtype:web-application-attack; sid:1000402; rev:1;)
+alert tcp any any -> $HOME_NET $HTTP_PORTS (msg:"WEB JNDI lookup string in request (Log4Shell-style probe)"; content:"${jndi:"; nocase; classtype:attempted-admin; reference:cve,2021-44228; sid:1000403; rev:1;)
+alert tcp any any -> $HOME_NET $HTTP_PORTS (msg:"WEB Shellshock-style function definition in header"; content:"() {"; classtype:attempted-admin; reference:cve,2014-6271; sid:1000404; rev:1;)
+alert tcp any any -> $HOME_NET $HTTP_PORTS (msg:"WEB request for /etc/passwd"; content:"/etc/passwd"; nocase; classtype:web-application-attack; sid:1000405; rev:1;)

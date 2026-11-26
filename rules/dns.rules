@@ -1,0 +1,10 @@
+# netsentinel - suspicious DNS
+# Content patterns use DNS wire format: each label is prefixed by its length byte.
+
+alert udp any any -> any 53 (msg:"DNS query for a .onion name (Tor hidden service leak)"; content:"|05|onion|00|"; nocase; classtype:policy-violation; priority:2; sid:1000301; rev:1;)
+alert udp any any -> any 53 (msg:"DNS query with very long label (possible tunnelling or exfiltration)"; pcre:"/[\x30-\x3f][A-Za-z0-9_-]{48}/"; threshold: type both, track by_src, count 5, seconds 60; classtype:bad-unknown; sid:1000302; rev:1;)
+alert udp any any -> any 53 (msg:"DNS ANY query (amplification reconnaissance)"; content:"|00 00 ff 00 01|"; classtype:attempted-recon; sid:1000303; rev:1;)
+alert udp any any -> any 53 (msg:"DNS lookup of a dynamic-DNS provider domain"; pcre:"/(\x07duckdns\x03org|\x05no-ip\x03com|\x06dyndns\x03org|\x04ddns\x03net)\x00/i"; classtype:bad-unknown; priority:3; sid:1000304; rev:1;)
+alert udp any any -> any 53 (msg:"DNS high query rate from a single host (possible tunnelling)"; threshold: type both, track by_src, count 150, seconds 10; classtype:bad-unknown; priority:3; sid:1000305; rev:1;)
+alert tcp any any -> $HOME_NET 53 (msg:"DNS zone transfer (AXFR) request"; content:"|00 00 fc 00 01|"; classtype:attempted-recon; sid:1000306; rev:1;)
+alert udp any any -> any 53 (msg:"DNS TXT query burst (TXT is a common tunnelling carrier)"; content:"|00 00 10 00 01|"; threshold: type both, track by_src, count 20, seconds 30; classtype:bad-unknown; sid:1000307; rev:1;)

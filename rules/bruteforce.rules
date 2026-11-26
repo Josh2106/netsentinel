@@ -1,0 +1,10 @@
+# netsentinel - brute-force and credential-guessing thresholds
+
+alert tcp any any -> $HOME_NET 22 (msg:"BRUTEFORCE repeated SSH connection attempts"; flags:S,CE; threshold: type both, track by_src, count 10, seconds 60; classtype:attempted-admin; sid:1000101; rev:1;)
+alert tcp any any -> $HOME_NET 3389 (msg:"BRUTEFORCE repeated RDP connection attempts"; flags:S,CE; threshold: type both, track by_src, count 10, seconds 60; classtype:attempted-admin; sid:1000102; rev:1;)
+alert tcp any any -> $HOME_NET 23 (msg:"BRUTEFORCE repeated Telnet connection attempts"; flags:S,CE; threshold: type both, track by_src, count 8, seconds 60; classtype:attempted-admin; sid:1000103; rev:1;)
+alert tcp any any -> $HOME_NET 445 (msg:"BRUTEFORCE repeated SMB connection attempts"; flags:S,CE; threshold: type both, track by_src, count 20, seconds 60; classtype:attempted-admin; sid:1000104; rev:1;)
+alert tcp any any -> $HOME_NET [3306,5432,1433] (msg:"BRUTEFORCE repeated database login connection attempts"; flags:S,CE; threshold: type both, track by_src, count 15, seconds 60; classtype:attempted-admin; sid:1000105; rev:1;)
+alert tcp $HOME_NET 21 -> any any (msg:"BRUTEFORCE multiple FTP login failures (530)"; content:"530 "; threshold: type both, track by_dst, count 5, seconds 120; classtype:unsuccessful-user; sid:1000106; rev:1;)
+alert tcp $HOME_NET [110,143] -> any any (msg:"BRUTEFORCE multiple POP3/IMAP authentication failures"; pcre:"/^(-ERR|\S+ NO)\s.*(auth|login|password)/mi"; threshold: type both, track by_dst, count 5, seconds 120; classtype:unsuccessful-user; sid:1000107; rev:1;)
+alert tcp $HOME_NET $HTTP_PORTS -> any any (msg:"BRUTEFORCE repeated HTTP 401 Unauthorized responses"; content:"HTTP/1."; content:" 401 "; threshold: type both, track by_dst, count 10, seconds 60; classtype:unsuccessful-user; sid:1000108; rev:1;)
