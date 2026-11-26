@@ -139,7 +139,7 @@ class LiveSource:
                 "live capture needs scapy: pip install 'netsentinel[live]' "
                 "(and Npcap on Windows / root or CAP_NET_RAW on Linux)"
             ) from exc
-        return sniff
+        return cast(SnifferFactory, sniff)
 
     def _on_packet(self, frame: Any) -> None:
         try:
