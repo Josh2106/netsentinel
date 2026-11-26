@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+
+# Downloaded data and trained models (reproduce with `netsentinel download-data && netsentinel train`)
+data/
+models/
+
+# Local captures / outputs
+*.jsonl
+/captures/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.claude/
