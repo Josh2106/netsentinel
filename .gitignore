@@ -17,8 +17,8 @@ coverage.xml
 htmlcov/
 
 # Downloaded data and trained models (reproduce with `netsentinel download-data && netsentinel train`)
-data/
-models/
+/data/
+/models/
 
 # Local captures / outputs
 *.jsonl
